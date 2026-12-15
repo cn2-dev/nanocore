@@ -103,3 +103,7 @@ cn2_status_t cn2_ring_pop(cn2_ring_t *ring, void *out_buf, size_t buf_cap, size_
 - **Budget Exhaustion:** Any operation that would exceed `budget_microcredits` returns `CN2_ERR_BUDGET_EXHAUSTED` before execution.
 - **Memory Ceiling:** Exceeding `max_rss_bytes` or `max_as_bytes` triggers `CN2_ERR_OOM_CEILING` and rejects new allocations.
 - **Integer Overflow:** All `int64_t` additions/multiplications check for overflow before mutating state and return `CN2_ERR_OVERFLOW`.
+
+## Pluggable Backend Adapter Layer (`sdk/cn2_nanocore/backends.py`)
+- External inference engines (`ggml-org/llama.cpp`, `microsoft/BitNet`, `lyogavin/airllm`) and generic 24/7 daemons are never vendored into `core/`.
+- They are launched as isolated worker processes under Layer 2 `RLIMIT_AS` ceilings and `int64` budget metering, with pinned flags in `runtime/manifest.lock`.

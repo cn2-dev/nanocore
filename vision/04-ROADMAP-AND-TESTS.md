@@ -30,3 +30,9 @@
 2. Zero-float compliance in all metering paths.
 3. 100% offline execution.
 4. All C and Python `unittest` suites pass with exit code `0`.
+
+## 4-Step Build Plan
+1. **Step 0 — Repo Hygiene & Manifest:** Ignore `runtime/`, pin external engine specs in `runtime/manifest.lock`, and document the pluggable backend adapter layer.
+2. **Step 1 — C11 Core (`core/`):** `cn2_nanocore.h`, `mem_governor.c`, `mmap_ring.c`, `usage_meter.c`, `supervisor.c`.
+3. **Step 2 & 3 — Python SDK (`sdk/cn2_nanocore/`):** `ffi.py`, `supervisor.py`, `backends.py`, `router.py`, `cli.py`.
+4. **Step 4 — Verification (`Makefile` & `tests/`):** `test_core.c`, `test_sdk_integration.py`, and `make verify`.
