@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cn2-nanocore"
+version = "0.1.0"
+description = "Cross-platform C11 + Python resource-virtualization runtime, scale-to-zero supervisor, and adaptive LLM router"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["sdk"]
+
+[tool.pytest.ini_options]
+pythonpath = ["sdk"]
+testpaths = ["tests"]
