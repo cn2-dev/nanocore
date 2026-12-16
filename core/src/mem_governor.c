@@ -2,7 +2,7 @@
 #include "cn2_nanocore.h"
 
 #include <stdlib.h>
-
+#include <stdio.h>  // for fopen
 #if defined(__unix__) || defined(__APPLE__)
 #include <sys/resource.h>
 #endif
@@ -28,7 +28,6 @@ cn2_status_t cn2_governor_create(const cn2_config_t *cfg, cn2_governor_t **out) 
     if (gov == NULL) {
         return CN2_ERR_OOM_CEILING;
     }
-
     gov->cfg = *cfg;
     *out = gov;
     return CN2_OK;
@@ -42,6 +41,25 @@ cn2_status_t cn2_governor_apply_rlimit(const cn2_governor_t *gov) {
     if (gov == NULL) {
         return CN2_ERR_INVALID_ARG;
     }
+
+#if defined(__unix__) || defined(__APPLE__)
+    // Detect cgroup v2 availability (memory.max file exists)
+    bool cgroup_v2_enabled = false;
+    FILE *fs = fopen("/sys/fs/cgroup/memory.max", "r");
+    if (fs) {
+        char buf[64];
+        if (fgets(buf, sizeof(buf), fs) != NULL && buf[0] != '\n') {
+            cgroup_v2_enabled = true;
+        }
+        fclose(fs);
+    }
+
+    if (cgroup_v2_enabled) {
+        // cgroup v2: rely on cgroup memory limits; do not set RLIMIT_AS
+        return CN2_OK;
+    }
+#endif
+
 #if defined(__unix__) || defined(__APPLE__)
     struct rlimit rl;
     rl.rlim_cur = (rlim_t)gov->cfg.max_as_bytes;
@@ -49,10 +67,8 @@ cn2_status_t cn2_governor_apply_rlimit(const cn2_governor_t *gov) {
     if (setrlimit(RLIMIT_AS, &rl) != 0) {
         return CN2_ERR_RLIMIT_FAILED;
     }
-    return CN2_OK;
-#else
-    return CN2_OK;
 #endif
+    return CN2_OK;
 }
 
 cn2_status_t cn2_governor_check_alloc(const cn2_governor_t *gov, int64_t requested_rss_bytes) {
