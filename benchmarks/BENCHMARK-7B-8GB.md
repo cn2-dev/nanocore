@@ -1,0 +1,1 @@
+# Benchmark Report: 7B (7 GB) on 8.00 GB RAM\n\n**Host Info**:\n- Total RAM: 8.00 GB\n- Free RAM: 4.00 GB\n- CPU Cores: 4\n- GPU VRAM: 0.00 GB\n\n**Recommended Flags**:\n`--mmap --ctx-size 4096 --cache-type-k q4_0 --cache-type-v q4_0`\n**GPU Layers:** 0\n
