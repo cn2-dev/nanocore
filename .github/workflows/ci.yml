@@ -9,6 +9,7 @@ on:
 jobs:
   build-linux:
     runs-on: ubuntu-latest
+    shell: bash
     steps:
       - uses: actions/checkout@v3
       - name: Install build tools
@@ -24,6 +25,7 @@ jobs:
 
   build-windows:
     runs-on: windows-latest
+    shell: bash
     steps:
       - uses: actions/checkout@v3
       - name: Build DLL and test exe

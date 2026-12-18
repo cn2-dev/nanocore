@@ -129,8 +129,14 @@ class PersistentUsageLedger:
                 conn.close()
 
         # Build list of dicts
-        data = [
-            {
+        data = []
+        for row in conn.execute(
+            "SELECT timestamp_us, cpu_time_us, peak_rss_bytes, "
+            "tokens_in, tokens_out, microcredits_charged, status_code "
+            "FROM usage_events WHERE tenant_id = ? ORDER BY timestamp_us;",
+            (tenant_id,),
+        ):
+            data.append({
                 "timestamp_us": row["timestamp_us"],
                 "cpu_time_us": row["cpu_time_us"],
                 "peak_rss_bytes": row["peak_rss_bytes"],
@@ -138,14 +144,8 @@ class PersistentUsageLedger:
                 "tokens_out": row["tokens_out"],
                 "microcredits_charged": row["microcredits_charged"],
                 "status_code": row["status_code"],
-            }
-            for row in conn.execute(
-                "SELECT timestamp_us, cpu_time_us, peak_rss_bytes, "
-                "tokens_in, tokens_out, microcredits_charged, status_code "
-                "FROM usage_events WHERE tenant_id = ? ORDER BY timestamp_us;",
-                (tenant_id,),
-            )
-        )
+            })
+        return json.dumps(data, separators=(",", ":"))
         return json.dumps(data, separators=(",", ":"))
 
     # --------------------------------------------------------------------- #

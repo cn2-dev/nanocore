@@ -3,6 +3,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>  // for fopen
+#include <stdbool.h>
 #if defined(__unix__) || defined(__APPLE__)
 #include <sys/resource.h>
 #endif

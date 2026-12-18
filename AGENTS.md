@@ -1,6 +1,6 @@
 # AGENTS.md — `cn2-dev/nanocore`
 
-> **Single Source of Truth:** All architectural decisions, C11 ABI contracts, memory bounds, and roadmap slices live in `vision/`. Read `vision/` before writing any code.
+> **Single Source of Truth:** All architectural decisions, C11 ABI contracts, memory bounds, and roadmap slices live in the repo. Read the documentation before writing any code.
 
 ## Mandatory Governance
 

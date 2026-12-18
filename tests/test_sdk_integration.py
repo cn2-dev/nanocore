@@ -6,12 +6,12 @@ import tempfile
 from pathlib import Path
 
 from cn2_nanocore.backends import build_backend_command, list_backends
-from cn2_nanocore.ffi import Config, NanocoreError, NanocoreFFI
+from cn2_nanocore.ffi import Config, NanocoreError, NanocoreFFI, Meter
 from cn2_nanocore.router import TieredRouter
 from cn2_nanocore.supervisor import ScaleToZeroSupervisor
-from sdk.cn2_nanocore.client import NanoCoreClient
+from cn2_nanocore.client import NanoCoreClient
 from cn2_nanocore.ledger import PersistentUsageLedger
-from sdk.cn2_nanocore.hardware import detect_host_info, compute_safe_model_profile
+from cn2_nanocore.hardware import detect_host_info, compute_safe_model_profile
 
 
 class TestNanocoreSDK(unittest.TestCase):
