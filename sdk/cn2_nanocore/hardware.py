@@ -10,7 +10,7 @@ import os
 import subprocess
 import shutil
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, Tuple, Optional
 
 # --------------------------------------------------------------------- #
 # Helper: detect host resources.
