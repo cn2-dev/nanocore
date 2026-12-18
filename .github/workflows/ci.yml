@@ -9,7 +9,6 @@ on:
 jobs:
   build-linux:
     runs-on: ubuntu-latest
-    shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -31,7 +30,6 @@ jobs:
 
   build-windows:
     runs-on: windows-latest
-    shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -48,4 +46,3 @@ jobs:
         env:
           PYTHONPATH: sdk
         run: python -m pytest -v
-# LF line endings enforced
