@@ -18,7 +18,7 @@ TEST_BIN := build/test_core$(EXE_EXT)
 
 .PHONY: all clean verify
 
-all: $(LIB)
+all: $(LIB) $(TEST_BIN)
 
 build:
 	mkdir -p build
