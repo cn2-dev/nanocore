@@ -5,7 +5,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from cn2_nanocore.backends import build_backend_command, list_backends
+from cn2_nanocore.backends import build_backend_command, list_backends, StrataBackend
 from cn2_nanocore.ffi import Config, NanocoreError, NanocoreFFI, Meter
 from cn2_nanocore.router import TieredRouter
 from cn2_nanocore.supervisor import ScaleToZeroSupervisor
@@ -43,12 +43,19 @@ class TestNanocoreSDK(unittest.TestCase):
 
     def test_backends_and_router_dispatch(self) -> None:
         names = {b.name for b in list_backends()}
-        self.assertEqual(names, {"llama.cpp", "bitnet.cpp", "airllm", "daemon"})
+        self.assertEqual(names, {"llama.cpp", "bitnet.cpp", "airllm", "daemon", "strata"})
 
         cmd = build_backend_command("llama.cpp", "q4.gguf", port=9000)
         self.assertEqual(cmd[0], "llama-server")
         self.assertIn("--mmap", cmd)
         self.assertIn("q4.gguf", cmd)
+
+        strata_cmd = build_backend_command("strata", "model.gguf", port=8080)
+        self.assertIn("model.gguf", strata_cmd)
+        self.assertIn("--port", strata_cmd)
+
+        hint = StrataBackend.install_hint()
+        self.assertIn("Niko1221/Strata", hint)
 
         router = TieredRouter()
         self.assertEqual(router.route(128, 5000).backend, "bitnet.cpp")
@@ -58,6 +65,9 @@ class TestNanocoreSDK(unittest.TestCase):
         self.assertEqual(router.route(4096, 200).backend, "bitnet.cpp")
         with self.assertRaises(NanocoreError):
             router.route(128, 50)
+
+        strata_router = TieredRouter(backend_preference="strata")
+        self.assertEqual(strata_router.route(128, 5000).backend, "strata")
 
     def test_nano_core_client_end_to_end(self) -> None:
         client = NanoCoreClient()

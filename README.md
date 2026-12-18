@@ -10,10 +10,17 @@
 ## 4‑Layer Deterministic Architecture (Law 24)
 
 ```
-Layer 1: Shared‑Memory Ring Buffer + SQLite WAL Ledger + llama.cpp / BitNet / airllm adapters
+Layer 1: Shared‑Memory Ring Buffer + SQLite WAL Ledger + llama.cpp / BitNet / airllm / Strata adapters
 Layer 2: C11 Physical RSS / cgroup v2 (Linux) & Win32 Job Object Caps + Scale‑to‑Zero + int64 Metering
 Layer 3: Hardware Auto‑Profiler + Dynamic --ctx-size + Complexity Router
 Layer 4: ctypes FFI + NanoCoreClient + OpenAI‑compatible HTTP Proxy + CLI
+
+## Pluggable Engine Architecture
+`nanocore` acts as the deterministic control plane (enforcing RAM caps, scale-to-zero lifecycle hibernation, and exact `int64` usage metering/billing), while delegating model math to pluggable high-performance inference engines:
+- **llama.cpp** (`ggml-org/llama.cpp`) – NVMe mmap layer streaming server.
+- **BitNet** (`microsoft/BitNet`) – 1.58-bit ternary CPU inference.
+- **AirLLM** (`lyogavin/airllm`) – layer-by-layer NVMe streaming.
+- **Strata** (`Niko1221/Strata`) – high-performance pluggable inference engine.
 ```
 
 ## Quickstart — Run Big Local Models on Low‑End Laptops (6 GB–8 GB RAM)

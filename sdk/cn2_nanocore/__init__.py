@@ -2,5 +2,5 @@
 
 from .ffi import NanocoreError, NanocoreFFI, Config, Meter
 from .supervisor import ScaleToZeroSupervisor
-from .backends import BackendSpec, build_backend_command, list_backends
+from .backends import BackendSpec, StrataBackend, build_backend_command, list_backends
 from .router import TieredRouter, RouteDecision
