@@ -48,3 +48,4 @@ jobs:
         env:
           PYTHONPATH: sdk
         run: python -m pytest -v
+# LF line endings enforced
